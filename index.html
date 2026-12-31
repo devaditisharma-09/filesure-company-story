@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Company Story | Filing Intelligence</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a class="brand" href="./index.html">
+                Company Story
+            </a>
+
+            <div class="header-actions">
+
+                <label class="button" for="json-upload">
+                    Load JSON
+                </label>
+
+                <input
+                    type="file"
+                    id="json-upload"
+                    accept=".json,application/json"
+                    hidden
+                >
+
+                <button id="reset-button" class="button">
+                    Reset
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <p id="app-status" role="status" aria-live="polite">
+            Loading company filings...
+        </p>
+
+        <div id="dashboard" hidden>
+
+            <!-- Company heading -->
+
+            <section class="company-heading">
+
+                <p class="eyebrow">
+                    COMPANY INTELLIGENCE
+                </p>
+
+                <h1 id="company-name"></h1>
+
+                <p id="company-meta"></p>
+
+            </section>
+
+            <!-- Quick navigation -->
+
+            <nav class="section-nav"
+                 aria-label="Dashboard sections">
+
+                <a href="#company-summary">
+                    Overview
+                </a>
+
+                <a href="#financial-performance">
+                    Financials
+                </a>
+
+                <a href="#company-timeline">
+                    Timeline
+                </a>
+
+                <a href="#data-quality">
+                    Data quality
+                </a>
+
+                <a href="#original-filings">
+                    Filings
+                </a>
+
+            </nav>
+
+            <!-- Financial overview cards -->
+
+            <section
+                id="overview"
+                class="stats-grid"
+                aria-label="Company financial overview"
+            ></section>
+
+            <!-- Company summary -->
+
+            <section class="panel" id="company-summary">
+
+                <h2>The company in one minute</h2>
+
+                <div
+                    id="company-story"
+                    class="story-grid"
+                ></div>
+
+            </section>
+
+            <!-- Financial performance -->
+
+            <section class="panel" id="financial-performance">
+
+                <h2>Financial performance</h2>
+
+                <p class="muted">
+                    Reported financial results by financial year.
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas
+                        id="financial-chart"
+                        role="img"
+                        aria-label="Revenue, profit and loss by financial year"
+                    ></canvas>
+
+                </div>
+
+                <p id="chart-status" role="status"></p>
+
+                <details>
+
+                    <summary>
+                        View financial data table
+                    </summary>
+
+                    <div
+                        id="financial-table"
+                        class="table-wrapper"
+                    ></div>
+
+                </details>
+
+            </section>
+
+            <!-- Timeline and data quality columns -->
+
+            <div class="dashboard-columns">
+
+                <!-- Company timeline -->
+
+                <section class="panel" id="company-timeline">
+
+                    <div class="section-heading">
+
+                        <h2>Company timeline</h2>
+
+                        <select
+                            id="timeline-filter"
+                            aria-label="Filter timeline"
+                        >
+
+                            <option value="all">
+                                All events
+                            </option>
+
+                            <option value="accounts">
+                                Accounts
+                            </option>
+
+                            <option value="annual return">
+                                Annual returns
+                            </option>
+
+                            <option value="directors">
+                                Directors
+                            </option>
+
+                            <option value="loans">
+                                Loans
+                            </option>
+
+                            <option value="share allotment">
+                                Share allotments
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="timeline"></div>
+
+                </section>
+
+                <!-- Data quality report -->
+
+                <section class="panel" id="data-quality">
+
+                    <h2>Data quality report</h2>
+
+                    <p class="muted">
+                        Issues identified and how they were handled.
+                    </p>
+
+                    <div id="quality-report"></div>
+
+                </section>
+
+            </div>
+
+            <!-- Original filings -->
+
+            <section class="panel" id="original-filings">
+
+                <h2>Original filings</h2>
+
+                <input
+                    id="filing-search"
+                    type="search"
+                    placeholder="Search filing ID, form or year..."
+                    aria-label="Search original filings"
+                >
+
+                <div id="filing-explorer"></div>
+
+                <button id="load-more" class="button">
+                    Load more
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="container footer">
+        Company Story · FileSure take-home project
+    </footer>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"
+    ></script>
+
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>
